@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Join us to celebrate a wedding. Find the details and RSVP here.">
+  <title>Our Wedding — You're Invited</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --ink: #29392f;
+      --muted: #6d776c;
+      --green: #526b55;
+      --line: #d8ddd2;
+      --white: #fffefa;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 30px; }
+    nav a {
+      color: var(--muted);
+      font-size: .8rem;
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(690px, 80vh);
+      place-items: center;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      width: 290px;
+      height: 390px;
+      border: 1px solid #dfe3d8;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero::before { left: -175px; top: 8%; transform: rotate(28deg); }
+    .hero::after { right: -175px; bottom: 3%; transform: rotate(-28deg); }
+    .hero-inner { position: relative; z-index: 1; padding: 90px 20px; }
+    .hero .eyebrow { margin-bottom: 24px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 24px;
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 9vw, 7.4rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    h1 span { display: block; color: var(--green); font-style: italic; }
+    .hero-date {
+      margin: 0;
+      color: var(--muted);
+      font-size: .85rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .hero-place { margin: 7px 0 32px; color: var(--muted); font-family: var(--serif); font-size: 1.1rem; }
+    .button {
+      display: inline-block;
+      padding: 13px 25px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: white;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s, color .2s;
+    }
+    .button:hover, .button:focus-visible { background: transparent; color: var(--green); }
+    .intro { padding: 92px 20px; background: var(--white); text-align: center; }
+    .intro p:last-child { max-width: 550px; margin: 0 auto; color: var(--muted); }
+    .intro h2, .section-heading {
+      margin-bottom: 18px;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .details { padding: 90px 0; }
+    .section-title { margin-bottom: 45px; text-align: center; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .detail-card {
+      min-height: 225px;
+      padding: 34px 26px;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .detail-card h3 {
+      margin: 0 0 15px;
+      color: var(--green);
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .detail-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .detail-card .detail-main { margin-bottom: 6px; color: var(--ink); font-family: var(--serif); font-size: 1.35rem; }
+    .rsvp {
+      padding: 90px 24px 100px;
+      background: #e9ede5;
+    }
+    .rsvp-inner { max-width: 680px; margin: 0 auto; }
+    .rsvp-heading { margin-bottom: 12px; text-align: center; }
+    .rsvp-heading p:last-child { color: var(--muted); }
+    form { margin-top: 38px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field { margin-bottom: 20px; }
+    label, legend { display: block; margin-bottom: 8px; font-size: .79rem; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 13px;
+      border: 1px solid #cbd2c8;
+      border-radius: 0;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 2px; }
+    fieldset { margin: 0 0 22px; padding: 0; border: 0; }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 22px; }
+    .radio-option { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; }
+    .radio-option input { width: 17px; min-height: auto; height: 17px; margin: 0; accent-color: var(--green); }
+    .submit-row { display: flex; align-items: center; gap: 18px; }
+    button {
+      cursor: pointer;
+      font: inherit;
+    }
+    .form-note { margin: 0; color: var(--muted); font-size: .75rem; }
+    .honeypot { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
+    footer { padding: 30px 20px; color: var(--muted); font-family: var(--serif); text-align: center; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 36px, 540px); }
+      .topbar { min-height: 66px; }
+      nav { gap: 14px; }
+      nav a { font-size: .68rem; }
+      .wordmark { font-size: 1.08rem; }
+      .hero { min-height: 620px; }
+      .hero::before, .hero::after { width: 180px; height: 290px; }
+      .hero::before { left: -130px; }
+      .hero::after { right: -130px; }
+      .intro, .details, .rsvp { padding-block: 70px; }
+      .detail-grid { grid-template-columns: 1fr; gap: 12px; }
+      .detail-card { min-height: auto; padding: 27px 20px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: calc(100% - 28px); }
+      nav { gap: 10px; }
+      nav a { font-size: .62rem; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .submit-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="wordmark" href="#" aria-label="Wedding home">Our Wedding</a>
+    <nav aria-label="Main navigation">
+      <a href="#details">THE DAY</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="wedding-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Together with our families</p>
+        <h1 id="wedding-title">Your names<span>go here</span></h1>
+        <p class="hero-date">Saturday · [Month] [Day], [Year]</p>
+        <p class="hero-place">[Venue Name] · [City, State]</p>
+        <a class="button" href="#rsvp">Kindly reply</a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p class="eyebrow">A day to remember</p>
+      <h2>We’re getting married!</h2>
+      <p>We would be delighted to celebrate this special day with you. Save the date, make yourself at home, and let us know if you can join us.</p>
+    </section>
+
+    <section class="details" id="details">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">The celebration</p>
+          <h2 class="section-heading">The day at a glance</h2>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <h3>When</h3>
+            <p class="detail-main">[Wedding date]</p>
+            <p>Ceremony begins at [time]<br>Please arrive 15 minutes early</p>
+          </article>
+          <article class="detail-card">
+            <h3>Where</h3>
+            <p class="detail-main">[Venue name]</p>
+            <p>[Street address]<br>[City, State ZIP]</p>
+          </article>
+          <article class="detail-card">
+            <h3>Afterwards</h3>
+            <p class="detail-main">Dinner & dancing</p>
+            <p>Join us for dinner and a little celebrating immediately after the ceremony.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <div class="rsvp-inner">
+        <div class="rsvp-heading">
+          <p class="eyebrow">Please reply by [RSVP date]</p>
+          <h2 class="section-heading">Will you join us?</h2>
+          <p>Let us know by filling out the form below.</p>
+        </div>
+        <form action="https://formsubmit.co/tvsmith55@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New wedding RSVP">
+          <input type="hidden" name="_template" value="table">
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="guest-name">Your name *</label>
+              <input id="guest-name" name="Name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="guest-email">Email address *</label>
+              <input id="guest-email" name="Email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Can you make it? *</legend>
+            <div class="radio-row">
+              <label class="radio-option"><input type="radio" name="Attendance" value="Joyfully accepts" required> Joyfully accepts</label>
+              <label class="radio-option"><input type="radio" name="Attendance" value="Regretfully declines"> Regretfully declines</label>
+            </div>
+          </fieldset>
+          <div class="form-grid">
+            <div class="field">
+              <label for="guest-count">Number of guests attending</label>
+              <select id="guest-count" name="Guest count">
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dietary">Dietary needs</label>
+              <input id="dietary" name="Dietary needs" type="text" placeholder="Let us know how we can help">
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">A note for the couple (optional)</label>
+            <textarea id="message" name="Message"></textarea>
+          </div>
+          <div class="submit-row">
+            <button class="button" type="submit">Send RSVP</button>
+            <p class="form-note">Your reply will be sent securely by email.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>With love, and looking forward to celebrating with you.</footer>
+</body>
+</html>
